@@ -12,27 +12,14 @@ Un contenu n'apparaît sur le site que si la case **Publié** est cochée. Tant 
 
 ## 2. Se connecter
 
-L'administration utilise des comptes GitHub. GitHub est le service qui garde une copie de tout le site et de son historique. Chaque personne a son propre compte, gratuit, avec son adresse e-mail et son mot de passe. Personne n'a besoin du compte de quelqu'un d'autre.
+1. Ouvrez **https://www.rapdfem.org/keystatic**.
+2. Tapez le mot de passe de l'administration, puis cliquez sur « Entrer ».
 
-### La première fois
+C'est tout. La connexion reste valable 30 jours sur le même ordinateur. Aucun compte GitHub n'est nécessaire.
 
-1. Créez un compte gratuit sur https://github.com/signup avec votre adresse e-mail et un mot de passe de votre choix.
-2. Envoyez votre nom d'utilisateur GitHub à la personne qui gère le site.
-3. Vous recevez un e-mail « invitation to collaborate on RAPDFEM ». Cliquez sur « Accept invitation ».
-4. Ouvrez https://www.rapdfem.org/keystatic.
-5. Cliquez sur « Log in with GitHub », puis sur « Authorize ». Cette autorisation n'est demandée qu'une fois.
+Le mot de passe est donné par la personne qui gère l'hébergement du site. Ne le partagez qu'avec l'équipe. Si quelqu'un quitte l'équipe, demandez à cette personne de changer le mot de passe : tout le monde devra alors taper le nouveau.
 
-### Les fois suivantes
-
-Ouvrez https://www.rapdfem.org/keystatic. Si vous êtes déjà connecté à GitHub dans ce navigateur, l'administration s'ouvre directement. Sinon, GitHub vous demande votre e-mail et votre mot de passe.
-
-### Donner l'accès à une nouvelle personne (pour la personne qui gère le site)
-
-1. Sur GitHub, ouvrez le dépôt RAPDFEM, puis Settings, puis Collaborators.
-2. Cliquez sur « Add people » et tapez le nom d'utilisateur GitHub de la personne.
-3. Elle reçoit l'invitation par e-mail et suit les étapes de « La première fois ».
-
-Pour retirer l'accès à quelqu'un : même endroit, bouton « Remove » à côté de son nom. Son accès est coupé aussitôt, sans changer le mot de passe des autres.
+Si la page affiche un problème de connexion, ouvrez https://www.rapdfem.org/api/keystatic/diagnostic : elle indique ce qui ne va pas, sans dévoiler aucune clé.
 
 ## 3. L'écran de l'administration
 
@@ -51,7 +38,6 @@ Quelques boutons restent en anglais, parce que l'outil n'est pas entièrement tr
 | Choose file | Choisir un fichier sur l'ordinateur |
 | Unsaved | Modifications pas encore enregistrées |
 | Regenerate | Recréer l'adresse de la page à partir du titre |
-| Log in with GitHub | Se connecter |
 
 ## 4. Règles valables partout
 
@@ -164,7 +150,7 @@ Suivez ces étapes dans l'ordre :
 4. **Ouvrez toujours l'administration par https://www.rapdfem.org/keystatic**, avec le « www » et sans rien après. N'utilisez pas un ancien favori qui contient `/branch/main` : ce qui est enregistré sur une autre branche n'est jamais publié.
 5. **Si l'administration bloque ou affiche « Internal error »**, ouvrez-la dans une fenêtre de navigation privée (Ctrl + Maj + N). Si ça marche là, videz les données du site dans votre navigateur habituel : icône à gauche de l'adresse, « Paramètres du site », « Supprimer les données ». Puis reconnectez-vous.
 6. **Une photo n'apparaît pas alors que le reste est publié ?** Elle a sans doute été mise de côté : format HEIC, fichier abîmé, ou fichier supprimé. Supprimez-la dans l'admin et téléversez-la à nouveau en JPG.
-7. **La connexion à l'admin échoue ?** Ouvrez https://www.rapdfem.org/api/keystatic/diagnostic. Cette page vérifie les réglages de connexion, sans afficher aucune clé, et dit quoi corriger. Si tout est « OK », vérifiez que votre compte GitHub est bien invité sur le dépôt RAPDFEM (section 2).
+7. **La connexion à l'admin échoue ?** Ouvrez https://www.rapdfem.org/api/keystatic/diagnostic. Cette page vérifie les réglages de connexion, sans afficher aucune clé, et dit quoi corriger.
 8. **Si rien ne marche**, la personne qui gère le site peut lire le message d'erreur exact. Sur Cloudflare : Workers & Pages, rapdfem, Deployments, puis le dernier déploiement en rouge. Le message nomme le fichier en cause.
 
 ## 14. Bonnes pratiques

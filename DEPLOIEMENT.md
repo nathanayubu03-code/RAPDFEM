@@ -55,6 +55,41 @@ Relancer un déploiement pour que la variable de build soit prise en compte.
 
 Pour contrôler ces réglages à tout moment : https://www.rapdfem.org/api/keystatic/diagnostic (aucune clé n'y est affichée). Une `KEYSTATIC_SECRET` trop courte ou absente est compensée automatiquement par le site, mais une valeur d'au moins 32 caractères reste conseillée.
 
+## 4 bis. Mode « lien + mot de passe » (recommandé)
+
+Dans ce mode, l'équipe ouvre https://www.rapdfem.org/keystatic, tape un mot de passe, et l'admin s'ouvre. Personne n'a besoin d'un compte GitHub. C'est le site qui fournit à l'admin la clé d'accès au dépôt, une fois le mot de passe vérifié. Tant que ces deux secrets n'existent pas, l'admin reste en mode « compte GitHub » (étapes 3 et 4).
+
+**1. Créer la clé GitHub du site** (une seule fois, avec le compte propriétaire du dépôt)
+
+Ouvrir https://github.com/settings/personal-access-tokens/new, puis :
+
+- Token name : `rapdfem-site`.
+- Expiration : la durée la plus longue proposée (« No expiration » si GitHub le permet, sinon un an). Noter la date dans un agenda.
+- Repository access : « Only select repositories », choisir `RAPDFEM`.
+- Permissions, Repository permissions : **Contents** en « Read and write », **Pull requests** en « Read and write ». Metadata passe seul en « Read-only ».
+- Cliquer sur « Generate token » et copier la clé (elle commence par `github_pat_`). Elle ne s'affiche qu'une fois.
+
+**2. La donner à Cloudflare**
+
+Cloudflare, Workers & Pages, rapdfem, Settings (Décors), Variables and Secrets, « + Ajouter », type **Secret** :
+
+- `ADMIN_GITHUB_TOKEN` : la clé copiée à l'étape 1.
+- `ADMIN_MOT_DE_PASSE` : le mot de passe de l'admin, au moins 12 caractères, par exemple trois mots et un nombre.
+
+Cliquer sur « Déployer ».
+
+**3. Vérifier**
+
+https://www.rapdfem.org/api/keystatic/diagnostic doit afficher « Mode lien + mot de passe actif » et deux lignes OK, avec la date d'expiration de la clé. Puis ouvrir https://www.rapdfem.org/keystatic en navigation privée et taper le mot de passe.
+
+**Au quotidien**
+
+- Changer le mot de passe : modifier le secret `ADMIN_MOT_DE_PASSE` dans Cloudflare, puis Déployer. Tout le monde est déconnecté et doit taper le nouveau mot de passe.
+- Une connexion reste valable 30 jours sur un même navigateur.
+- Avant l'expiration de la clé GitHub : refaire l'étape 1 et remplacer `ADMIN_GITHUB_TOKEN` dans Cloudflare. Si on l'oublie, l'admin affiche une page qui explique quoi faire ; le site public, lui, continue de fonctionner.
+- Les modifications faites dans l'admin apparaissent sur GitHub au nom du compte qui a créé la clé.
+- Toute personne qui a le mot de passe peut modifier le site : ne le donner qu'à l'équipe, et le changer quand quelqu'un quitte l'équipe.
+
 ## 5. Vérifier
 
 1. Ouvrir `https://ADRESSE-DU-SITE/keystatic`, cliquer « Log in with GitHub », autoriser.
