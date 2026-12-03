@@ -9,5 +9,8 @@ imagePrincipale:
   image: >-
     ../../../assets/projets/hommes-allies-contre-les-vbg-femmes-autonomes-pour-une/imagePrincipale/image.jpg
   alt: {}
-photos: []
+photos:
+  - image: >-
+      ../../../assets/projets/hommes-allies-contre-les-vbg-femmes-autonomes-pour-une/photos/0/image.jpg
+    alt: {}
 ordre: 1
