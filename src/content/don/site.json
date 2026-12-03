@@ -1,12 +1,14 @@
 {
-  "texte": {},
+  "texte": {
+    "fr": "Chaque geste compte. En soutenant le RAPDFEM, vous contribuez directement à faire avancer les droits et l'autonomie des femmes. Votre don, même modeste, se transforme en actions concrètes sur le terrain.\nPour nous soutenir, effectuez un virement bancaire avec les coordonnées ci-dessous.",
+    "en": "Support RAPDFEM, Act with Us\n\nEvery gesture counts. By supporting RAPDFEM, you contribute directly to advancing women's rights and empowerment. Your donation, however small, turns into concrete action on the ground.\n\nTo support us, please make a bank transfer using the Thank you for your generosity! Every contribution helps us build a fairer future for women."
+  },
   "comptes": [
     {
       "banque": "Trust Merchant Bank SA",
       "intitule": "RAPDFEM ASBL",
       "numero": "00017-28005-74013950001-57",
-      "swift": "TRMSCD3L",
-      "devise": ""
+      "swift": "TRMSCD3L"
     }
   ]
 }
