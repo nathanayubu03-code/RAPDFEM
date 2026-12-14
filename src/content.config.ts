@@ -76,6 +76,11 @@ const presentation = defineCollection({
       surtitre: bilingueFacultatif,
       accroche: bilingueFacultatif,
       imageAccueil: imageAvecAlt(ctx, "Photo de l'accueil"),
+      // Ancien emplacement du personnel (avant le menu Personnel) : encore lu, par sécurité.
+      personnel: z
+        .array(z.object({ nom: texte, poste: bilingue, photo: imageAvecAlt(ctx, 'Photo'), message: bilingueFacultatif }))
+        .default([])
+        .transform((l) => l.filter((x) => x.nom)),
       chiffres: z.array(z.object({ valeur: texte, libelle: bilingue })).default([]),
       statut: bilingueFacultatif,
       mission: bilingueFacultatif,
@@ -224,7 +229,7 @@ const personnel = defineCollection({
   schema: (ctx) =>
     z.object({
       personnes: z
-        .array(z.object({ nom: texte, poste: bilingue, photo: imageAvecAlt(ctx, 'Photo') }))
+        .array(z.object({ nom: texte, poste: bilingue, photo: imageAvecAlt(ctx, 'Photo'), message: bilingueFacultatif }))
         .default([])
         .transform((l) => l.filter((x) => x.nom)),
     }),

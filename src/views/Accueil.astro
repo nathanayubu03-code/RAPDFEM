@@ -18,7 +18,9 @@ const { lang } = Astro.props;
 const settings = await getSettings();
 const p = await getPresentation();
 
-const personnel = (await getEntry('personnel', 'site'))?.data.personnes ?? [];
+// Le personnel du menu Personnel ; à défaut, celui enregistré à l'ancien emplacement (Page d'accueil).
+const personnelMenu = (await getEntry('personnel', 'site'))?.data.personnes ?? [];
+const personnel = personnelMenu.length > 0 ? personnelMenu : p.personnel;
 const membres = parDateDesc(await publies('communaute'), (e) => e.data.dateInscription).slice(0, 8);
 const zones = parOrdre(await publies('zones'), (e) => e.data.nom);
 const actus = parDateDesc(await publies('actualites'), (e) => e.data.date).slice(0, 3);

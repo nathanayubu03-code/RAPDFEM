@@ -11,21 +11,6 @@
     "image": "../../assets/presentation/imageAccueil/image.jpg",
     "alt": {}
   },
-  "personnel": [
-    {
-      "nom": "Ephrem zihalirhwa",
-      "poste": {
-        "fr": "Coordonnateur nationale"
-      },
-      "photo": {
-        "image": "../../assets/presentation/personnel/personnel/0/photo/image.jpg",
-        "alt": {
-          "fr": "Chers visiteurs, chers partenaires, chers amis,  Au nom de toute l'équipe, je suis heureux de vous souhaiter la bienvenue sur le site officiel de RAPDFEM.  Depuis sa création, RAPDFEM s'est donné pour mission de promouvoir les droits des femmes, de renforcer leur autonomisation et de soutenir leur pleine participation à la vie sociale, économique et politique en République Démocratique du Congo. Cet engagement se traduit chaque jour par des actions concrètes sur le terrain, menées avec rigueur, transparence et un profond respect des communautés que nous servons.  Ce site a été conçu pour vous faire connaître notre vision, nos domaines d'intervention, nos réalisations et nos perspectives. Il se veut aussi un espace d'information, de dialogue et de collaboration, ouvert à tous ceux qui partagent nos valeurs et souhaitent s'investir à nos côtés.  Nous croyons que le changement durable naît de l'action collective, et que la promotion des droits et du leadership des femmes est un levier essentiel du développement de nos communautés. C'est pourquoi nous remercions chaleureusement nos partenaires techniques et financiers, nos équipes engagées, ainsi que les bénéficiaires dont la confiance nous inspire et nous responsabilise.  Je vous invite à parcourir les différentes rubriques de ce site et à nous contacter pour toute suggestion ou proposition de collaboration.  Ensemble, construisons un avenir meilleur.  Cordialement,  Ephrem Zihalirhwa Coordonnateur National de RAPDFEM",
-          "en": "Dear visitors, dear partners, dear friends,  On behalf of the entire team, I am delighted to welcome you to the official website of RAPDFEM.  Since its creation, RAPDFEM has set itself the mission of promoting women's rights, strengthening their empowerment, and supporting their full participation in social, economic, and political life in the Democratic Republic of the Congo. This commitment is reflected every day in concrete actions on the ground, carried out with rigor, transparency, and deep respect for the communities we serve.  This website has been designed to introduce you to our vision, our areas of intervention, our achievements, and our outlook for the future. It is also intended to be a space for information, dialogue, and collaboration, open to all those who share our values and wish to get involved alongside us.  We believe that lasting change comes from collective action, and that promoting women's rights and leadership is an essential driver of the development of our communities. That is why we warmly thank our technical and financial partners, our dedicated teams, and the beneficiaries whose trust inspires us and makes us accountable.  I invite you to explore the different sections of this website and to contact us with any suggestions or proposals for collaboration.  Together, let us build a better future.  Sincerely,  Ephrem Zihalirhwa National Coordinator of RAPDFEM"
-        }
-      }
-    }
-  ],
   "chiffres": [
     {
       "valeur": "2015",

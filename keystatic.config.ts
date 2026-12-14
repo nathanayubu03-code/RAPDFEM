@@ -374,8 +374,9 @@ export default config({
               'Photo',
               'personnel',
               2,
-              AIDE_IMAGE + " Photo de face, cadrée sur le visage et les épaules : elle s'affiche en rond. Sans photo, le site affiche les initiales.",
+              AIDE_IMAGE + " Photo de face, cadrée sur le visage et les épaules : elle s'affiche en rond. Sans photo, le site affiche les initiales. Le texte alternatif décrit la photo en une phrase courte (ex. « Portrait d'Ephrem Zihalirhwa ») : il n'est pas affiché à l'écran.",
             ),
+            message: bilingue('Mot de bienvenue (facultatif, affiché sur l’accueil à côté de la photo)', { multiline: true, requis: false }),
           }),
           {
             label: 'Membres du personnel',
