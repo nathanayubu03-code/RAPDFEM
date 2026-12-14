@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Membres from '../components/Membres.astro';
+import { publies, parOrdre } from '../lib/contenu';
+import { t, pagePath, type Locale } from '../i18n';
+
+// Page « Communauté RAPDFEM » : les membres publiés, et le formulaire pour rejoindre la communauté.
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const title = t(lang, 'community.title');
+const alternates = { fr: pagePath('fr', 'community'), en: pagePath('en', 'community') };
+const membres = parOrdre(await publies('communaute'), (e) => e.data.nom);
+const opt = t(lang, 'community.form.optional');
+---
+<Base lang={lang} title={title} pageKey="community" alternates={alternates} description={t(lang, 'community.intro')}>
+  <PageHeader lang={lang} title={title} lead={t(lang, 'community.intro')}>
+    <p><a class="btn btn-p" href="#rejoindre">{t(lang, 'community.join')}</a></p>
+  </PageHeader>
+
+  <section class="sec">
+    <div class="wrap stack-l">
+      <h2>{t(lang, 'community.members')}</h2>
+      {membres.length === 0 ? <p class="empty">{t(lang, 'community.empty')}</p> : <Membres lang={lang} membres={membres} />}
+    </div>
+  </section>
+
+  <section class="sec alt" id="rejoindre">
+    <div class="wrap narrow stack-l">
+      <div class="stack">
+        <h2>{t(lang, 'community.join')}</h2>
+        <p>{t(lang, 'community.join.text')}</p>
+      </div>
+      {/* Messages après envoi : affichés selon l'adresse (?inscription=ok|erreur|limite). */}
+      <p class="retour ok" data-etat="ok" role="status" hidden>{t(lang, 'community.success')}</p>
+      <p class="retour ko" data-etat="erreur" role="alert" hidden>{t(lang, 'community.error')}</p>
+      <p class="retour ko" data-etat="limite" role="alert" hidden>{t(lang, 'community.limit')}</p>
+
+      <form class="adhesion card" method="post" action="/api/communaute/inscription">
+        <input type="hidden" name="langue" value={lang} />
+        <input type="hidden" name="ouvert" value="" />
+        {/* Piège à robots : invisible pour les personnes, rempli par les robots. */}
+        <div class="piege" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+
+        <label class="champ"><span>{t(lang, 'community.form.name')}</span>
+          <input type="text" name="nom" required minlength="2" maxlength="80" autocomplete="name" /></label>
+        <label class="champ"><span>{t(lang, 'community.form.email')}</span>
+          <input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" /></label>
+        <div class="deux">
+          <label class="champ"><span>{t(lang, 'community.form.city')} <small>{opt}</small></span>
+            <input type="text" name="ville" maxlength="80" autocomplete="address-level2" /></label>
+          <label class="champ"><span>{t(lang, 'community.form.org')} <small>{opt}</small></span>
+            <input type="text" name="organisation" maxlength="100" autocomplete="organization" /></label>
+        </div>
+        <label class="champ"><span>{t(lang, 'community.form.message')} <small>{opt}</small></span>
+          <textarea name="message" rows="3" maxlength="600"></textarea></label>
+        <label class="accord"><input type="checkbox" name="consentement" value="oui" required />
+          <span>{t(lang, 'community.form.consent')}</span></label>
+        <button class="btn btn-p" type="submit" data-envoi={t(lang, 'community.form.sending')}>{t(lang, 'community.form.submit')}</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Affiche le message après l'envoi, note l'heure d'ouverture (contre les robots), évite le double envoi.
+  const etat = new URLSearchParams(location.search).get('inscription');
+  if (etat) document.querySelector<HTMLElement>(`.retour[data-etat="${etat}"]`)?.removeAttribute('hidden');
+  const form = document.querySelector<HTMLFormElement>('form.adhesion');
+  if (form) {
+    const ouvert = form.querySelector<HTMLInputElement>('input[name="ouvert"]');
+    if (ouvert) ouvert.value = String(Date.now());
+    if (etat === 'ok') form.hidden = true;
+    form.addEventListener('submit', () => {
+      const b = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (b) { b.disabled = true; b.textContent = b.dataset.envoi ?? b.textContent; }
+    });
+  }
+</script>
+
+<style>
+  .adhesion { gap: 16px; align-items: stretch; text-align: left; }
+  .adhesion[hidden], .retour[hidden] { display: none; }
+  .champ { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+  .champ small { font-weight: 400; color: var(--c-text-2); }
+  .champ input, .champ textarea {
+    width: 100%; min-height: var(--tap); padding: 10px 12px; border: 2px solid var(--c-border); border-radius: var(--radius);
+    background: var(--c-bg); color: var(--c-text); font: 400 16px/1.4 var(--font);
+  }
+  .champ input:focus, .champ textarea:focus { border-color: var(--c-accent); }
+  .deux { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .deux { grid-template-columns: 1fr 1fr; } }
+  .accord { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .accord input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--c-accent); }
+  .adhesion .btn { align-self: center; }
+  .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .retour { padding: 14px 16px; border-radius: var(--radius); font-weight: 700; }
+  .retour.ok { background: #E7F6EC; color: #14532D; border-left: 4px solid #1F7A3D; }
+  .retour.ko { background: #FEF3F2; color: #8A1C13; border-left: 4px solid #B42318; }
+</style>

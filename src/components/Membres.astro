@@ -1,0 +1,48 @@
+---
+import Img from './Img.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n';
+
+// Grille des membres de la communauté : photo ronde, ou initiales sur un dégradé si pas de photo.
+interface Props { lang: Locale; membres: CollectionEntry<'communaute'>[]; }
+const { membres } = Astro.props;
+const initiales = (nom: string) =>
+  nom.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((m) => m[0]?.toUpperCase() ?? '').join('');
+// Une teinte par personne, toujours la même pour un nom donné.
+const teinte = (nom: string) => {
+  let h = 2166136261;
+  for (const c of nom) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return ((h >>> 0) * 137) % 360;
+};
+---
+<ul class="plain membres">
+  {membres.map((m) => (
+    <li class="membre card">
+      {m.data.photo.image
+        ? <div class="avatar"><Img src={m.data.photo.image} alt="" sizes="96px" /></div>
+        : <div class="avatar initiales" aria-hidden="true" style={`--h:${teinte(m.data.nom)}`}>{initiales(m.data.nom)}</div>}
+      <b class="nom">{m.data.nom}</b>
+      {m.data.organisation && <span class="small">{m.data.organisation}</span>}
+      {m.data.ville && <span class="small muted">{m.data.ville}</span>}
+    </li>
+  ))}
+</ul>
+<style>
+  .membres { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .membres > li { flex: 0 1 200px; min-width: 0; }
+  @media (max-width: 459px) { .membres > li { flex-basis: calc(50% - 8px); } }
+  .membre { align-items: center; text-align: center; gap: 6px; }
+  .avatar {
+    position: relative; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; margin-bottom: 6px;
+    box-shadow: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-gold);
+    transition: transform .5s cubic-bezier(.22, .61, .36, 1), box-shadow .5s;
+  }
+  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .initiales {
+    display: grid; place-items: center; color: #FFFFFF; font-size: 28px; font-weight: 700; letter-spacing: .03em;
+    background: linear-gradient(135deg, hsl(var(--h) 55% 38%), hsl(calc(var(--h) + 40) 60% 30%));
+  }
+  .membre:hover .avatar { transform: scale(1.08) rotate(-4deg); box-shadow: 0 0 0 3px var(--c-bg), 0 0 0 6px var(--c-accent); }
+  .nom { color: var(--c-title); }
+  @media (prefers-reduced-motion: reduce) { .avatar { transition: none; } .membre:hover .avatar { transform: none; } }
+</style>
