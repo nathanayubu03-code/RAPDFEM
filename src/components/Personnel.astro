@@ -1,10 +1,15 @@
 ---
 import Img from './Img.astro';
-import type { CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import { pick, type Locale } from '../i18n';
 
 // Le personnel du RAPDFEM : portraits ronds animés (anneau or qui tourne, léger flottement décalé).
-interface Props { lang: Locale; personnes: CollectionEntry<'equipe'>[]; }
+interface Personne {
+  nom: string;
+  poste: { fr: string; en: string };
+  photo: { image: ImageMetadata | null; alt: { fr: string; en: string } };
+}
+interface Props { lang: Locale; personnes: Personne[]; }
 const { lang, personnes } = Astro.props;
 const initiales = (nom: string) =>
   nom.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((m) => m[0]?.toUpperCase() ?? '').join('');
@@ -14,12 +19,12 @@ const initiales = (nom: string) =>
     <li class="personne" style={`--d:${(i % 6) * 0.6}s`}>
       <div class="portrait-anime">
         <span class="anneau" aria-hidden="true"></span>
-        {p.data.photo.image
-          ? <Img src={p.data.photo.image} alt={pick(p.data.photo.alt, lang) || p.data.nom} sizes="160px" />
-          : <span class="sans-photo" aria-hidden="true">{initiales(p.data.nom)}</span>}
+        {p.photo.image
+          ? <Img src={p.photo.image} alt={pick(p.photo.alt, lang) || p.nom} sizes="160px" />
+          : <span class="sans-photo" aria-hidden="true">{initiales(p.nom)}</span>}
       </div>
-      <b class="nom">{p.data.nom}</b>
-      {pick(p.data.fonction, lang) && <span class="poste">{pick(p.data.fonction, lang)}</span>}
+      <b class="nom">{p.nom}</b>
+      {pick(p.poste, lang) && <span class="poste">{pick(p.poste, lang)}</span>}
     </li>
   ))}
 </ul>

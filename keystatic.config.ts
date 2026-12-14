@@ -154,11 +154,11 @@ export default config({
     brand: { name: 'RAPDFEM' },
     navigation: {
       'Identité': ['reglages', 'reseaux', 'don'],
-      'Personnel et communauté': ['equipe', 'communaute'],
+      'Communauté': ['communaute'],
       'Le réseau': ['projets', 'activites', 'zones', 'partenaires'],
       'Actualité': ['actualites', 'evenements', 'galerie'],
       'Documents et offres': ['offres', 'rapports', 'faq'],
-      'Textes du site': ['presentation'],
+      "Page d'accueil": ['presentation'],
     },
   },
   locale: 'fr-FR',
@@ -300,21 +300,6 @@ export default config({
       },
     }),
 
-    equipe: collection({
-      label: 'Personnel RAPDFEM',
-      slugField: 'nom',
-      ...dossierDe('equipe'),
-      columns: ['nom'],
-      schema: {
-        nom: fields.slug({ name: { label: 'Nom', validation: { isRequired: true } } }),
-        publie,
-        fonction: bilingue('Titre du poste (ex. Coordonnatrice, Chargé de programmes)'),
-        bio: bilingue('Biographie (facultatif)', { multiline: true, requis: false }),
-        photo: imageAvecAlt('Photo', 'equipe', 3, AIDE_IMAGE + ' Photo de face, cadrée sur le visage et les épaules. Elle s\'affiche en rond sur l\'accueil et la page À propos.'),
-        ordre,
-      },
-    }),
-
     communaute: collection({
       label: 'Communauté RAPDFEM',
       slugField: 'nom',
@@ -414,13 +399,30 @@ export default config({
     }),
 
     presentation: singleton({
-      label: 'Présentation du réseau (accueil et à propos)',
+      label: "Page d'accueil : textes, chiffres et personnel",
       path: 'src/content/presentation/site',
       format: { data: 'json' },
       schema: {
         surtitre: bilingue("Surtitre de l'accueil (petite ligne au-dessus du nom)", { requis: false }),
         accroche: bilingue("Phrase d'accroche de l'accueil", { multiline: true, requis: false }),
         imageAccueil: imageAvecAlt("Photo de l'accueil (facultatif)", 'presentation', 2),
+        personnel: fields.array(
+          fields.object({
+            nom: fields.text({ label: 'Nom', validation: { isRequired: true } }),
+            poste: bilingue('Titre du poste (ex. Coordonnatrice, Chargé de programmes)'),
+            photo: imageAvecAlt(
+              'Photo',
+              'presentation/personnel',
+              2,
+              AIDE_IMAGE + " Photo de face, cadrée sur le visage et les épaules : elle s'affiche en rond. Sans photo, le site affiche les initiales.",
+            ),
+          }),
+          {
+            label: 'Personnel du RAPDFEM (section « Notre personnel » de l’accueil)',
+            description: "Cliquez sur « Ajouter » pour chaque personne : photo, nom et titre du poste. Faites glisser les fiches pour changer l'ordre d'affichage.",
+            itemLabel: (p) => p.fields.nom.value || 'Personne',
+          },
+        ),
         chiffres: fields.array(
           fields.object({
             valeur: fields.text({ label: 'Chiffre (ex. 20)', validation: { isRequired: true } }),

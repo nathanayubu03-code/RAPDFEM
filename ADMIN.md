@@ -25,12 +25,12 @@ Si la page affiche un problème de connexion, ouvrez https://www.rapdfem.org/api
 
 À gauche, le menu liste tout ce que vous pouvez modifier :
 
-- **Personnel et communauté** : Personnel RAPDFEM, Communauté RAPDFEM.
+- **Page d'accueil** : textes de l'accueil et de la page À propos, chiffres clés, et le **personnel** affiché sur l'accueil.
+- **Communauté** : Communauté RAPDFEM.
 - **Le réseau** : Projets, Activités, Zones d'intervention, Partenaires.
 - **Actualité** : Actualités, Événements, Galerie photos.
 - **Documents et offres** : Offres, Rapports et publications, Questions fréquentes.
 - **Identité** : Logo et coordonnées (logo de l'ONG, favicon, adresses, téléphones, courriels), Réseaux sociaux (liens des icônes), et Faire un don (coordonnées bancaires).
-- **Textes du site** : Présentation du réseau (textes de l'accueil et de la page À propos).
 
 Quelques boutons restent en anglais, parce que l'outil n'est pas entièrement traduit :
 
@@ -98,7 +98,7 @@ L'outil ne permet pas d'envoyer plusieurs photos d'un seul coup.
 3. **Fichier PDF** : obligatoire pour que le rapport s'affiche. Le site montre le poids du fichier à côté du lien.
 4. Cochez **Publié**, puis cliquez sur **Créer**.
 
-Les politiques internes (égalité de genre, PSEA…) se trouvent dans **Présentation du réseau**, en bas. Chacune apparaît sur la page « Publications et transparence » dès que son PDF est ajouté.
+Les politiques internes (égalité de genre, PSEA…) se trouvent dans **Page d'accueil**, en bas. Chacune apparaît sur la page « Publications et transparence » dès que son PDF est ajouté.
 
 ## 10. Changer le logo ou les coordonnées
 
@@ -123,7 +123,7 @@ Menu **Identité**, puis **Réseaux sociaux (icônes du site)**. Six cases : Fac
 
 Cliquez sur **Sauvegarder**. Deux à cinq minutes plus tard, l'icône devient cliquable au bout du menu (sur ordinateur), en haut de l'écran (sur téléphone), dans le pied de page et sur la page Contact. Tant qu'une case est vide, son icône reste visible mais ne réagit pas au clic. Pour n'afficher que les icônes qui ont un lien, décochez « Afficher aussi les icônes sans lien ».
 
-Les textes de l'accueil et de la page À propos (accroche, chiffres clés, mission, vision, axes) se changent dans **Présentation du réseau**.
+Les textes de l'accueil et de la page À propos (accroche, chiffres clés, mission, vision, axes) se changent dans **Page d'accueil**.
 
 ## 11. Modifier la page « Faire un don »
 
@@ -156,7 +156,12 @@ Suivez ces étapes dans l'ordre :
 
 ## 13 bis. Le personnel et la communauté
 
-**Personnel RAPDFEM** (menu Personnel et communauté) : une fiche par personne, avec son nom, le titre de son poste, sa photo et l'ordre d'affichage. Cochez **Publié** : la personne apparaît sur l'accueil (« Notre personnel ») et sur la page À propos, avec sa photo animée. Choisissez une photo de face, cadrée sur le visage et les épaules : elle s'affiche en rond. Sans photo, le site affiche les initiales.
+**Le personnel** se gère dans **Page d'accueil**, rubrique « Personnel du RAPDFEM », sans onglet séparé :
+
+1. Menu **Page d'accueil**, puis descendez jusqu'à « Personnel du RAPDFEM ».
+2. Cliquez sur **Ajouter**, puis remplissez le **nom**, le **titre du poste** et la **photo** (de face, cadrée sur le visage et les épaules ; elle s'affiche en rond).
+3. Recommencez pour chaque personne. Faites glisser les fiches pour changer l'ordre.
+4. Cliquez sur **Sauvegarder**. La section « Notre personnel » apparaît sur l'accueil, avec les portraits animés. Sans photo, le site affiche les initiales. Tant que la liste est vide, la section ne s'affiche pas.
 
 **Communauté RAPDFEM** : les personnes qui remplissent le formulaire « Devenir membre de la communauté » sur le site arrivent ici automatiquement, **non publiées**. Pour les afficher sur la page Communauté et sur l'accueil :
 
