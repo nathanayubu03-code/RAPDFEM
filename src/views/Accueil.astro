@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import Img from '../components/Img.astro';
 import CarteListe from '../components/CarteListe.astro';
 import Personnel from '../components/Personnel.astro';
-import Membres from '../components/Membres.astro';
 import PdfLink from '../components/PdfLink.astro';
 import { getSettings, telHref } from '../lib/settings';
 import { getPresentation } from '../lib/presentation';
@@ -18,7 +17,6 @@ const settings = await getSettings();
 const p = await getPresentation();
 
 const personnel = p.personnel;
-const membres = parDateDesc(await publies('communaute'), (e) => e.data.dateInscription).slice(0, 8);
 const zones = parOrdre(await publies('zones'), (e) => e.data.nom);
 const actus = parDateDesc(await publies('actualites'), (e) => e.data.date).slice(0, 3);
 const evenements = parDateDesc(await publies('evenements'), (e) => e.data.date).slice(0, 3);
@@ -109,16 +107,6 @@ const logoFond = (lang === 'en' && settings.logoEn.image) || settings.logo.image
               </article>
             ))}
           </div>
-        </div>
-      </section>
-    )}
-
-    {/* 5. Personnel du RAPDFEM (les projets restent sur la page Projets) */}
-    {personnel.length > 0 && (
-      <section class="sec">
-        <div class="wrap stack-l">
-          <h2>{t(lang, 'home.team')}</h2>
-          <Personnel lang={lang} personnes={personnel} />
         </div>
       </section>
     )}
@@ -229,15 +217,15 @@ const logoFond = (lang === 'en' && settings.logoEn.image) || settings.logo.image
       </section>
     )}
 
-    {/* 12 bis. Communauté RAPDFEM */}
-    <section class="sec">
-      <div class="wrap stack-l">
-        <div class="sec-head"><h2>{t(lang, 'home.community')}</h2>{membres.length > 0 && <a class="lnk" href={pagePath(lang, 'community')}>{t(lang, 'home.community.all')}</a>}</div>
-        <p>{t(lang, 'home.community.text')}</p>
-        {membres.length > 0 && <Membres lang={lang} membres={membres} />}
-        <p><a class="btn btn-p" href={`${pagePath(lang, 'community')}#rejoindre`}>{t(lang, 'home.community.cta')}</a></p>
-      </div>
-    </section>
+    {/* 12 bis. Personnel du RAPDFEM, saisi dans l'admin : Page d'accueil, rubrique Personnel */}
+    {personnel.length > 0 && (
+      <section class="sec">
+        <div class="wrap stack-l">
+          <h2>{t(lang, 'home.team')}</h2>
+          <Personnel lang={lang} personnes={personnel} />
+        </div>
+      </section>
+    )}
 
     {/* 13. Nous joindre */}
     <section class="sec contact-sec">
