@@ -76,10 +76,6 @@ const presentation = defineCollection({
       surtitre: bilingueFacultatif,
       accroche: bilingueFacultatif,
       imageAccueil: imageAvecAlt(ctx, "Photo de l'accueil"),
-      personnel: z
-        .array(z.object({ nom: texte, poste: bilingue, photo: imageAvecAlt(ctx, 'Photo') }))
-        .default([])
-        .transform((l) => l.filter((x) => x.nom)),
       chiffres: z.array(z.object({ valeur: texte, libelle: bilingue })).default([]),
       statut: bilingueFacultatif,
       mission: bilingueFacultatif,
@@ -223,6 +219,17 @@ const partenaires = defineCollection({
     }),
 });
 
+const personnel = defineCollection({
+  loader: glob({ pattern: 'site.json', base: './src/content/personnel' }),
+  schema: (ctx) =>
+    z.object({
+      personnes: z
+        .array(z.object({ nom: texte, poste: bilingue, photo: imageAvecAlt(ctx, 'Photo') }))
+        .default([])
+        .transform((l) => l.filter((x) => x.nom)),
+    }),
+});
+
 const communaute = defineCollection({
   loader: dossier('communaute'),
   schema: (ctx) =>
@@ -278,5 +285,5 @@ const contenus = defineCollection({
 
 export const collections = {
   reglages, reseaux, presentation, don, projets, actualites, activites, evenements, galerie,
-  offres, rapports, partenaires, communaute, zones, faq, contenus,
+  offres, rapports, partenaires, personnel, communaute, zones, faq, contenus,
 };

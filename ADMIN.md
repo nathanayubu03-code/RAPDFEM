@@ -25,8 +25,9 @@ Si la page affiche un problème de connexion, ouvrez https://www.rapdfem.org/api
 
 À gauche, le menu liste tout ce que vous pouvez modifier :
 
-- **Page d'accueil** : textes de l'accueil et de la page À propos, chiffres clés, et le **personnel** affiché sur l'accueil.
-- **Communauté** : Communauté RAPDFEM.
+- **Page d'accueil** : textes de l'accueil et de la page À propos, chiffres clés.
+- **Personnel** : les membres du personnel affichés sur l'accueil (photo, nom, poste).
+- **Communauté** : les membres de la communauté RAPDFEM.
 - **Le réseau** : Projets, Activités, Zones d'intervention, Partenaires.
 - **Actualité** : Actualités, Événements, Galerie photos.
 - **Documents et offres** : Offres, Rapports et publications, Questions fréquentes.
@@ -156,12 +157,12 @@ Suivez ces étapes dans l'ordre :
 
 ## 13 bis. Le personnel et la communauté
 
-**Le personnel** se gère dans **Page d'accueil**, rubrique « Personnel du RAPDFEM », sans onglet séparé :
+**Le personnel** (menu **Personnel**) :
 
-1. Menu **Page d'accueil**, puis descendez jusqu'à « Personnel du RAPDFEM ».
-2. Cliquez sur **Ajouter**, puis remplissez le **nom**, le **titre du poste** et la **photo** (de face, cadrée sur le visage et les épaules ; elle s'affiche en rond).
+1. Ouvrez **Personnel**, puis cliquez sur **Ajouter** dans « Membres du personnel ».
+2. Remplissez le **nom**, le **titre du poste** et la **photo** (de face, cadrée sur le visage et les épaules ; elle s'affiche en rond).
 3. Recommencez pour chaque personne. Faites glisser les fiches pour changer l'ordre.
-4. Cliquez sur **Sauvegarder**. La section « Notre personnel » apparaît sur l'accueil, avec les portraits animés. Sans photo, le site affiche les initiales. Tant que la liste est vide, la section ne s'affiche pas.
+4. Cliquez sur **Sauvegarder**. La section « Notre personnel » apparaît sur l'accueil, juste avant « La communauté RAPDFEM », avec les portraits animés. Tant que la liste est vide, la section ne s'affiche pas.
 
 **Communauté RAPDFEM** : les personnes qui remplissent le formulaire « Devenir membre de la communauté » sur le site arrivent ici automatiquement, **non publiées**. Pour les afficher sur la page Communauté et sur l'accueil :
 
