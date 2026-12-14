@@ -154,7 +154,8 @@ export default config({
     brand: { name: 'RAPDFEM' },
     navigation: {
       'Identité': ['reglages', 'reseaux', 'don'],
-      'Le réseau': ['projets', 'activites', 'zones', 'equipe', 'partenaires'],
+      'Personnel et communauté': ['equipe', 'communaute'],
+      'Le réseau': ['projets', 'activites', 'zones', 'partenaires'],
       'Actualité': ['actualites', 'evenements', 'galerie'],
       'Documents et offres': ['offres', 'rapports', 'faq'],
       'Textes du site': ['presentation'],
@@ -300,16 +301,39 @@ export default config({
     }),
 
     equipe: collection({
-      label: 'Équipe',
+      label: 'Personnel RAPDFEM',
       slugField: 'nom',
       ...dossierDe('equipe'),
       columns: ['nom'],
       schema: {
         nom: fields.slug({ name: { label: 'Nom', validation: { isRequired: true } } }),
         publie,
-        fonction: bilingue('Fonction'),
+        fonction: bilingue('Titre du poste (ex. Coordonnatrice, Chargé de programmes)'),
         bio: bilingue('Biographie (facultatif)', { multiline: true, requis: false }),
-        photo: imageAvecAlt('Photo', 'equipe', 3),
+        photo: imageAvecAlt('Photo', 'equipe', 3, AIDE_IMAGE + ' Photo de face, cadrée sur le visage et les épaules. Elle s\'affiche en rond sur l\'accueil et la page À propos.'),
+        ordre,
+      },
+    }),
+
+    communaute: collection({
+      label: 'Communauté RAPDFEM',
+      slugField: 'nom',
+      ...dossierDe('communaute'),
+      columns: ['nom', 'ville'],
+      schema: {
+        nom: fields.slug({
+          name: {
+            label: 'Nom',
+            description:
+              "Les personnes inscrites par le formulaire du site arrivent ici non publiées. Cochez « Publié » pour les afficher sur la page Communauté. Leurs e-mails sont privés et ne sont jamais enregistrés ici : liste complète sur https://www.rapdfem.org/api/communaute/inscriptions (mot de passe de l'admin).",
+            validation: { isRequired: true },
+          },
+        }),
+        publie,
+        ville: fields.text({ label: 'Ville ou pays (facultatif)' }),
+        organisation: fields.text({ label: 'Organisation ou profession (facultatif)' }),
+        photo: imageAvecAlt('Photo (facultatif)', 'communaute', 3, AIDE_IMAGE + ' Sans photo, le site affiche les initiales.'),
+        dateInscription: fields.date({ label: "Date d'inscription", defaultValue: { kind: 'today' } }),
         ordre,
       },
     }),

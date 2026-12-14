@@ -33,7 +33,7 @@ export function isFallback(field: Localized | null | undefined, lang: Locale): b
 
 /* Pages du site et leurs adresses par langue. */
 export const pageKeys = [
-  'home', 'about', 'projects', 'activities', 'zones', 'news', 'events', 'gallery',
+  'home', 'about', 'projects', 'activities', 'zones', 'news', 'events', 'gallery', 'community',
   'reports', 'offers', 'partners', 'faq', 'donate', 'contact',
 ] as const;
 export type PageKey = (typeof pageKeys)[number];
@@ -42,19 +42,19 @@ export type SectionKey = Exclude<PageKey, 'home'>;
 export const slugs: Record<Locale, Record<SectionKey, string>> = {
   fr: {
     about: 'a-propos', projects: 'projets', activities: 'activites', zones: 'zones-intervention', news: 'actualites',
-    events: 'evenements', gallery: 'galerie', reports: 'publications', offers: 'offres',
+    events: 'evenements', gallery: 'galerie', community: 'communaute', reports: 'publications', offers: 'offres',
     partners: 'partenaires', faq: 'faq', donate: 'faire-un-don', contact: 'contact',
   },
   en: {
     about: 'about', projects: 'projects', activities: 'activities', zones: 'areas', news: 'news',
-    events: 'events', gallery: 'gallery', reports: 'publications', offers: 'opportunities',
+    events: 'events', gallery: 'gallery', community: 'community', reports: 'publications', offers: 'opportunities',
     partners: 'partners', faq: 'faq', donate: 'donate', contact: 'contact',
   },
 };
 
 export const navLabel: Record<PageKey, UIKey> = {
   home: 'nav.home', about: 'nav.about', projects: 'nav.projects', activities: 'nav.activities', zones: 'nav.zones',
-  news: 'nav.news', events: 'nav.events', gallery: 'nav.gallery', reports: 'nav.reports',
+  news: 'nav.news', events: 'nav.events', gallery: 'nav.gallery', community: 'nav.community', reports: 'nav.reports',
   offers: 'nav.offers', partners: 'nav.partners', faq: 'nav.faq', donate: 'nav.donate', contact: 'nav.contact',
 };
 
@@ -72,12 +72,12 @@ export function keyFromSlug(lang: Locale, slug: string): SectionKey | undefined 
 
 /* Menu mobile : toutes les pages. Menu ordinateur : 9 entrées + bouton « Faire un don ».
    Événements et Galerie sont rattachés à Actualités, Partenaires et FAQ à À propos. */
-export const mobileNav: readonly PageKey[] = pageKeys.filter((k) => k !== 'activities');
-export const desktopNav: readonly PageKey[] = ['home', 'about', 'projects', 'zones', 'news', 'gallery', 'reports', 'offers', 'contact'];
+export const mobileNav: readonly PageKey[] = pageKeys.filter((k) => k !== 'activities' && k !== 'gallery');
+export const desktopNav: readonly PageKey[] = ['home', 'about', 'projects', 'zones', 'news', 'community', 'reports', 'offers', 'contact'];
 /** Libellés plus courts pour le menu ordinateur, qui doit tenir sur une ligne. */
 export const desktopLabel: Partial<Record<PageKey, UIKey>> = { zones: 'nav.zones.short', reports: 'nav.reports' };
 export const navGroup: Partial<Record<PageKey, PageKey>> = {
-  events: 'news', partners: 'about', faq: 'about', activities: 'projects',
+  events: 'news', gallery: 'news', partners: 'about', faq: 'about', activities: 'projects',
 };
 export const footerNav: readonly { key: PageKey; label: UIKey }[] = [
   { key: 'reports', label: 'footer.reportsLong' },

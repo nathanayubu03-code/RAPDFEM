@@ -3,6 +3,7 @@ import APropos from '../../views/APropos.astro';
 import Projets from '../../views/Projets.astro';
 import Liste from '../../views/Liste.astro';
 import Galerie from '../../views/Galerie.astro';
+import Communaute from '../../views/Communaute.astro';
 import Zones from '../../views/Zones.astro';
 import Publications from '../../views/Publications.astro';
 import Partenaires from '../../views/Partenaires.astro';
@@ -27,6 +28,7 @@ const { key } = Astro.props as { key: SectionKey };
 {key === 'projects' && <Projets lang={lang} />}
 {(key === 'news' || key === 'events' || key === 'activities' || key === 'offers') && <Liste lang={lang} kind={key} />}
 {key === 'gallery' && <Galerie lang={lang} />}
+{key === 'community' && <Communaute lang={lang} />}
 {key === 'zones' && <Zones lang={lang} />}
 {key === 'reports' && <Publications lang={lang} />}
 {key === 'partners' && <Partenaires lang={lang} />}

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Personnel from '../components/Personnel.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Img from '../components/Img.astro';
 import { getPresentation } from '../lib/presentation';
@@ -66,16 +67,7 @@ const blocs = [
     <section class="sec alt">
       <div class="wrap stack-l">
         <h2>{t(lang, 'about.team')}</h2>
-        <ul class="plain g4">
-          {equipe.map((e) => (
-            <li class="card">
-              {e.data.photo.image && <div class="portrait"><Img src={e.data.photo.image} alt={pick(e.data.photo.alt, lang) || e.data.nom} sizes="(min-width: 1024px) 25vw, 50vw" /></div>}
-              <h3>{e.data.nom}</h3>
-              <p class="muted">{pick(e.data.fonction, lang)}</p>
-              {pick(e.data.bio, lang) && <p class="small pre-line">{pick(e.data.bio, lang)}</p>}
-            </li>
-          ))}
-        </ul>
+        <Personnel lang={lang} personnes={equipe} />
       </div>
     </section>
   )}

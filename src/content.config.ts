@@ -232,6 +232,20 @@ const equipe = defineCollection({
     }),
 });
 
+const communaute = defineCollection({
+  loader: dossier('communaute'),
+  schema: (ctx) =>
+    z.object({
+      nom: texte,
+      publie,
+      ville: texte,
+      organisation: texte,
+      photo: imageAvecAlt(ctx, 'Photo'),
+      dateInscription: date,
+      ordre,
+    }),
+});
+
 const zones = defineCollection({
   loader: dossier('zones'),
   schema: z.object({
@@ -273,5 +287,5 @@ const contenus = defineCollection({
 
 export const collections = {
   reglages, reseaux, presentation, don, projets, actualites, activites, evenements, galerie,
-  offres, rapports, partenaires, equipe, zones, faq, contenus,
+  offres, rapports, partenaires, equipe, communaute, zones, faq, contenus,
 };

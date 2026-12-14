@@ -25,7 +25,8 @@ Si la page affiche un problème de connexion, ouvrez https://www.rapdfem.org/api
 
 À gauche, le menu liste tout ce que vous pouvez modifier :
 
-- **Le réseau** : Projets, Activités, Zones d'intervention, Équipe, Partenaires.
+- **Personnel et communauté** : Personnel RAPDFEM, Communauté RAPDFEM.
+- **Le réseau** : Projets, Activités, Zones d'intervention, Partenaires.
 - **Actualité** : Actualités, Événements, Galerie photos.
 - **Documents et offres** : Offres, Rapports et publications, Questions fréquentes.
 - **Identité** : Logo et coordonnées (logo de l'ONG, favicon, adresses, téléphones, courriels), Réseaux sociaux (liens des icônes), et Faire un don (coordonnées bancaires).
@@ -152,6 +153,22 @@ Suivez ces étapes dans l'ordre :
 6. **Une photo n'apparaît pas alors que le reste est publié ?** Elle a sans doute été mise de côté : format HEIC, fichier abîmé, ou fichier supprimé. Supprimez-la dans l'admin et téléversez-la à nouveau en JPG.
 7. **La connexion à l'admin échoue ?** Ouvrez https://www.rapdfem.org/api/keystatic/diagnostic. Cette page vérifie les réglages de connexion, sans afficher aucune clé, et dit quoi corriger.
 8. **Si rien ne marche**, la personne qui gère le site peut lire le message d'erreur exact. Sur Cloudflare : Workers & Pages, rapdfem, Deployments, puis le dernier déploiement en rouge. Le message nomme le fichier en cause.
+
+## 13 bis. Le personnel et la communauté
+
+**Personnel RAPDFEM** (menu Personnel et communauté) : une fiche par personne, avec son nom, le titre de son poste, sa photo et l'ordre d'affichage. Cochez **Publié** : la personne apparaît sur l'accueil (« Notre personnel ») et sur la page À propos, avec sa photo animée. Choisissez une photo de face, cadrée sur le visage et les épaules : elle s'affiche en rond. Sans photo, le site affiche les initiales.
+
+**Communauté RAPDFEM** : les personnes qui remplissent le formulaire « Devenir membre de la communauté » sur le site arrivent ici automatiquement, **non publiées**. Pour les afficher sur la page Communauté et sur l'accueil :
+
+1. Ouvrez **Communauté RAPDFEM** et cliquez sur le nom.
+2. Vérifiez les informations, ajoutez une photo si vous en avez une.
+3. Cochez **Publié**, puis **Sauvegarder**.
+
+Vous pouvez aussi ajouter un membre vous-même avec le bouton **Ajouter**.
+
+Les adresses e-mail et les messages des inscrits ne sont jamais enregistrés dans l'admin, parce que le dépôt du site est public. Ils sont gardés à part, en privé : https://www.rapdfem.org/api/communaute/inscriptions (connectez-vous d'abord à l'admin avec le mot de passe). Le bouton « Télécharger pour Excel » donne la liste complète. Ne publiez jamais ces adresses.
+
+Le formulaire est protégé contre les robots et limite à 5 inscriptions par jour et par connexion. Une même adresse e-mail ne peut s'inscrire qu'une fois.
 
 ## 14. Bonnes pratiques
 

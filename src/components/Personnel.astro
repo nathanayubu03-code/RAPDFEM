@@ -1,0 +1,59 @@
+---
+import Img from './Img.astro';
+import type { CollectionEntry } from 'astro:content';
+import { pick, type Locale } from '../i18n';
+
+// Le personnel du RAPDFEM : portraits ronds animés (anneau or qui tourne, léger flottement décalé).
+interface Props { lang: Locale; personnes: CollectionEntry<'equipe'>[]; }
+const { lang, personnes } = Astro.props;
+const initiales = (nom: string) =>
+  nom.split(/[\s-]+/).filter(Boolean).slice(0, 2).map((m) => m[0]?.toUpperCase() ?? '').join('');
+---
+<ul class="plain personnel">
+  {personnes.map((p, i) => (
+    <li class="personne" style={`--d:${(i % 6) * 0.6}s`}>
+      <div class="portrait-anime">
+        <span class="anneau" aria-hidden="true"></span>
+        {p.data.photo.image
+          ? <Img src={p.data.photo.image} alt={pick(p.data.photo.alt, lang) || p.data.nom} sizes="160px" />
+          : <span class="sans-photo" aria-hidden="true">{initiales(p.data.nom)}</span>}
+      </div>
+      <b class="nom">{p.data.nom}</b>
+      {pick(p.data.fonction, lang) && <span class="poste">{pick(p.data.fonction, lang)}</span>}
+    </li>
+  ))}
+</ul>
+<style>
+  .personnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 240px)); justify-content: center; gap: 32px 24px; }
+  .personne { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .portrait-anime {
+    position: relative; display: grid; place-items: center; width: 160px; height: 160px; margin-bottom: 10px;
+    animation: flottePortrait 6s ease-in-out var(--d) infinite;
+  }
+  .portrait-anime :global(img), .sans-photo {
+    position: relative; z-index: 1; width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 14px 30px -14px rgba(18, 31, 69, .6);
+    transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+  }
+  .sans-photo {
+    display: grid; place-items: center; color: #FFFFFF; font-size: 40px; font-weight: 700;
+    background: linear-gradient(135deg, var(--c-accent), var(--c-header));
+  }
+  .anneau {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--c-gold), transparent 30%, var(--c-accent) 50%, transparent 70%, var(--c-gold));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    animation: tourneAnneau 10s linear infinite;
+  }
+  .personne:hover .portrait-anime :global(img), .personne:hover .sans-photo { transform: scale(1.07); }
+  .personne:hover .anneau { animation-duration: 3s; }
+  .nom { font-size: 18px; color: var(--c-title); }
+  .poste { font-size: 15px; color: var(--c-text-2); max-width: 26ch; }
+  @keyframes flottePortrait { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes tourneAnneau { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-anime, .anneau { animation: none; }
+    .portrait-anime :global(img), .sans-photo { transition: none; }
+  }
+</style>
